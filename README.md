@@ -1,11 +1,7 @@
-# Right Look, Wrong Destination: reproducing the paper's results
+# Right Look, Wrong Destination: What Velocity-Field Models of Perturbation Cannot See Yet
 
-Notebooks that recompute the numbers of *Right Look, Wrong Destination: What Velocity-Field Models of
-Perturbation Cannot See Yet* (Sharma and Zelezniak, 2026) for three of the four published models: CellFlow,
-ProteinTalks and NAVIGO, one notebook per model. The CellFlux analysis is not included here. Each notebook
-starts from saved intermediates (model predictions, the authors' released checkpoints), runs
-on a CPU in a few minutes, and prints every table and number of the paper that concerns that model.
-
+Each notebook starts from saved intermediates (model predictions, the authors' released checkpoints), runs
+on a CPU in a few minutes.
 | Notebook | Open | What it reproduces | Data | Runtime (Part A) | Peak memory |
 |---|---|---|---|---|---|
 | `01_cellflow.ipynb` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bach-zouk/FlowsToWhere/blob/main/01_cellflow.ipynb) | **CellFlow** on zebrafish gene deletions and on immune cells: Section 5.1, the CellFlow rows of Table 2, Fig. 2a, and the descriptor check of Section 6 | `data/cellflow/`, 2.6 GB | under 1 min | about 1 GB |
@@ -18,8 +14,7 @@ authors' code; it needs GPUs and the original environments, and is not executed 
 
 ## Data
 
-**Our intermediates: data coming soon.** They are too large for a git repository (2.6 GB in total) and will be
-linked here. Unpack them so that the folders sit under `data/`:
+**Our intermediates: data coming soon.** Unpack them so that the folders sit under `data/`:
 
 ```
 data/cellflow/   data/navigo/
@@ -36,27 +31,6 @@ authors' preprocessed zebrafish atlas) are needed only to regenerate the interme
 To keep the data elsewhere, set the environment variable `FM_AUDIT_DATA` to its folder; the notebooks read
 `data/` by default.
 
-## How to run
-
-**Locally**
-
-```
-pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute --output my_run.ipynb 01_cellflow.ipynb
-```
-
-or open a notebook in Jupyter and run all cells.
-
-**Google Colab**
-
-Copy the data folders to `MyDrive/FlowsToWhere/data/` on your Google Drive, open a notebook in Colab, mount the
-Drive, and set `FM_AUDIT_DATA` to that folder before running the first cell:
-
-```python
-from google.colab import drive; drive.mount("/content/drive")
-import os; os.environ["FM_AUDIT_DATA"] = "/content/drive/MyDrive/FlowsToWhere/data"
-```
-
 ## What is recomputed and what is shipped
 
 * **Recomputed in Part A:** every distance, rank, swap ratio, correlation, p-value and AUROC reported for these
@@ -72,9 +46,7 @@ import os; os.environ["FM_AUDIT_DATA"] = "/content/drive/MyDrive/FlowsToWhere/da
 
 ## Software
 
-Executed with Python 3.11 and the package versions in `requirements.txt`. Part A needs only numpy, scipy,
-pandas, scikit-learn and PyTorch (CPU build is enough). Part B uses each model's own environment, described in
-the first step of Part B in each notebook.
+Executed with Python 3.11 and the package versions in `requirements.txt`. 
 
 ## Citation
 
